@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlatClass — flat-priced software for small tutoring centers</title>
+<meta name="description" content="Scheduling, makeup-lesson credits, parent notifications and tuition reminders for small tutoring centers. One flat price, no per-lesson fees.">
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="/">FlatClass</a><span class="sp"></span>
+<a href="/pricing">Pricing</a><a href="/app">Log in</a><a class="btn" href="#waitlist">Join waitlist</a>
+</nav></div></header>
+<main class="wrap">
+<section class="hero">
+<h1>Your tutoring software bill shouldn't grow every time a student shows up.</h1>
+<p>FlatClass is built for small tutoring centers (3–10 tutors): scheduling, makeup-lesson credits, parent notifications, and tuition reminders — for one flat price. No per-lesson fees, no per-student fees, no percentage of your payments.</p>
+<p><a class="btn" href="#waitlist">Join the waitlist</a> <a class="btn ghost" href="/pricing">See pricing</a></p>
+</section>
+
+<section class="calc" id="calculator">
+<h2>What does per-lesson pricing really cost you?</h2>
+<p class="mut">Teachworks Starter is $16.49/month + $0.35 per student-lesson (a group class of 4 counts as 4). Drag to your monthly student-lessons:</p>
+<label>Student-lessons per month: <strong id="lessonsOut">300</strong></label><br>
+<input type="range" id="lessons" min="20" max="1000" step="10" value="300" style="width:100%">
+<table>
+<tr><th></th><th>Monthly cost</th></tr>
+<tr><td>Teachworks Starter ($16.49 + $0.35/lesson)</td><td class="big" id="twCost">$121.49</td></tr>
+<tr><td>FlatClass (flat, unlimited lessons &amp; students)</td><td class="big ok">$29–39.00</td></tr>
+</table>
+<p class="mut">Competitor price checked December 2026. Teachworks raised per-lesson fees in late 2026; check their site for current pricing.</p>
+</section>
+
+<section class="grid">
+<div class="card"><h3>Makeup lessons without the spreadsheet</h3><p>Mark a student absent and a makeup credit is banked automatically. Book the makeup and the credit is spent. No sticky notes, no parent disputes about "how many makeups do we have left?"</p></div>
+<div class="card"><h3>Parents hear from you before they ask</h3><p>Lesson reminders, absence notices, and schedule changes go to parents automatically — the messages small centers currently send by hand every evening.</p></div>
+<div class="card"><h3>Tuition reminders that chase politely</h3><p>See who's due this week and who's overdue in one list, with reminders sent on schedule. You teach; FlatClass does the awkward asking.</p></div>
+<div class="card"><h3>Built by a center owner</h3><p>FlatClass is made by someone who runs an evening tutoring class and got tired of software priced like a tax on teaching. The workflow is the one small centers actually use.</p></div>
+</section>
+
+<section id="waitlist">
+<h2>Join the waitlist</h2>
+<p>We're onboarding small centers in batches. Tell us where to reach you — no spam, one email when your batch opens.</p>
+<form class="inline" id="waitlistForm">
+<input type="email" id="wlEmail" placeholder="you@yourcenter.com" required>
+<select id="wlSize"><option value="">Center size</option><option>Solo tutor</option><option>2–5 tutors</option><option>6–10 tutors</option><option>10+ tutors</option></select>
+<button class="btn" type="submit">Join waitlist</button>
+</form>
+<p id="wlMsg" class="ok"></p>
+</section>
+</main>
+<footer><div class="wrap">
+<a href="/pricing">Pricing</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refund policy</a>
+<span>Support: support@flatclass.example</span>
+<p>FlatClass is not affiliated with Teachworks. Prices compared December 2026.</p>
+</div></footer>
+<script>
+const lessons=document.getElementById('lessons');
+function calc(){const n=+lessons.value;document.getElementById('lessonsOut').textContent=n;
+document.getElementById('twCost').textContent='$'+(16.49+0.35*n).toFixed(2);}
+lessons.addEventListener('input',calc);calc();
+document.getElementById('waitlistForm').addEventListener('submit',async e=>{
+e.preventDefault();
+const r=await fetch('/api/waitlist',{method:'POST',headers:{'content-type':'application/json'},
+body:JSON.stringify({email:document.getElementById('wlEmail').value,center_size:document.getElementById('wlSize').value})});
+document.getElementById('wlMsg').textContent=r.ok?"You're on the list. We'll email you when your batch opens.":'Please enter a valid email.';
+});
+</script>
+</body></html>
